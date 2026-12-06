@@ -1,5 +1,8 @@
 # Değişiklik Günlüğü
 
+## 2.8.36
+- **AKÇA: olasılıklı öngörü, kripto taraması, öngörü karnesi:** "Akça: bitcoin öngörü" (ya da altın, gümüş, gram altın, BIST 100, hisse) 5 ve 20 işlem günü için %50 ve %90 olasılıklı aralık ile yön olasılığını verir; her sayı kodda hesaplanır, model uydurmaz. Yön olasılığı yalnızca yürüyen ileri sınamada üstünlük gösterirse önemsenir, yoksa "üstünlük YOK" yazılır. Her öngörü ÜlgenVeri/ongoru_gunlugu.csv dosyasına yazılır; "Akça: öngörü karnesi" süresi dolanları gerçekle karşılaştırır. "Akça: kripto tara" elle seçilmiş 20 büyük kriptoyu eler, sınar ve rastgele veride aynı ölçütü geçme oranını (salt şans) gösterir. Yeni sunucu yok (yalnızca Yahoo grafik ucu); AKÇA'nın model talimatındaki "fiyat tahmin etme" yasağına dokunulmadı. Gerekenler: numpy (pandas ile gelir).
+
 ## 2.8.35
 - **Piper kurulumu düzeldi (macOS 12):** "Piper'ı kur" ResolutionImpossible hatası veriyordu: onnxruntime'ın yeni sürümleri yalnızca macOS 13 ve üstü için, eski sürümleri ise Python 3.13 için yayımlanmıyor. Artık Piper, Ülgen'in Python'undan bağımsız, ayrı bir ortama (~/ÜlgenVeri/piper_ortam) kurulur: Mac'te bulunan uygun bir Python (3.9-3.12; macOS 12'de Apple'ın /usr/bin/python3'ü de olur) seçilir, macOS 12'de onnxruntime 1.19'a sabitlenir. Ses, bu ortamda sürekli açık bekleyen bir Piper işçisiyle üretilir (ses bir kez yüklenir). Uygun Python yoksa ne kurulacağı yazılır.
 

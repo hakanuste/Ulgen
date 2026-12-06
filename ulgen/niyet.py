@@ -10,7 +10,7 @@ import json
 import re
 from urllib.parse import quote
 
-from . import ajan_kayit, analiz, obsidyen, obsidyen_yaz, piyasa, uzmanlar
+from . import ajan_kayit, analiz, obsidyen, obsidyen_yaz, ongoru, piyasa, uzmanlar
 
 ANALIZ = re.compile(
     r"\b(analiz\w*|ne oldu|ne durumda|nasıl gid\w*|nasil gid\w*|durumu\w*|"
@@ -136,6 +136,10 @@ def _notla(ad, r):
 
 
 def akca(metin, indir=None):
+    if ongoru.ilgili(metin):              # olasılıklı öngörü / kripto taraması / karne
+        o = ongoru.yanit(metin, lambda: varlik_bul(metin, indir), indir)
+        if o:
+            return o
     analiz_mi, fiyat_mi = ANALIZ.search(metin), FIYAT.search(metin)
     if not (analiz_mi or fiyat_mi):
         return None
@@ -172,7 +176,8 @@ def yonlendir(metin, indir=None):
     if not ad and (sirket_bul(metin) and (ANALIZ.search(metin) or FIYAT.search(metin))):
         ad = "AKÇA"
     is_ = ISLER.get(ad)
-    if not is_ or not (ANALIZ.search(metin) or FIYAT.search(metin)):
+    if not is_ or not (ANALIZ.search(metin) or FIYAT.search(metin)
+                       or ongoru.ilgili(metin)):
         return None
     is_ = ajan_kayit.sar(uzmanlar.kimlik(ad), is_)   # uzmanın kartına düşsün
     yanit = is_(re.sub(r"^\s*%s\s*[:,\-]\s*" % re.escape(ad), "", metin,
